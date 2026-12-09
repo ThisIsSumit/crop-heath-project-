@@ -21,6 +21,16 @@ export function SiteFooter() {
             </span>
           </div>
           <p className="mt-4 max-w-xs text-sm text-white/70">{t.footer.tagline}</p>
+          <div className="mt-5 text-sm">
+            <h2 className="font-semibold tracking-wide text-sun uppercase">{t.footer.developerContact}</h2>
+            <p className="mt-2 text-white/70">Stuti Sood</p>
+            <a
+              href="mailto:stutisood2005@gmail.com"
+              className="mt-1 inline-block text-white/70 hover:text-white hover:underline underline-offset-4"
+            >
+              stutisood2005@gmail.com
+            </a>
+          </div>
         </div>
 
         <nav aria-label="Footer" className="md:col-span-2">

@@ -302,6 +302,7 @@ export const en = {
     tagline: "Bilingual fruit disease guidance for the growers of Himachal Pradesh.",
     explore: "Explore",
     sources: "Information sources",
+    developerContact: "Developer contact",
     disclaimer:
       "Scan results are suggestions from an AI model, or labelled demo results when none is configured, and are not a confirmed diagnosis. Guidance is general and summarised from public sources; always follow the current recommendations of the HP Department of Horticulture and consult a horticulture expert before using any chemical.",
     credits: "Photo credits",
