@@ -19,6 +19,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
     "@hookform/resolvers": "^7.0.12",
+    "@netlify/plugin-nextjs": "^5.16.11",
     "@prisma/client": "^6.19.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
