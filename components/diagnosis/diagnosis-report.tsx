@@ -65,7 +65,7 @@ export function DiagnosisReport({ id }: { id: string }) {
         ) : (
           <span />
         )}
-        <LanguageToggle layoutId="lang-pill-report" className="hidden md:inline-flex" />
+        <LanguageToggle className="hidden md:inline-flex" />
       </div>
 
       {report.isDemo && (

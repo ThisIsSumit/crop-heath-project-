@@ -45,7 +45,7 @@ export function DiseaseDetailView({ id }: { id: string }) {
             <ArrowLeft /> {t.diseaseDetail.back}
           </Link>
         </Button>
-        <LanguageToggle layoutId="lang-pill-disease" className="hidden md:inline-flex" />
+        <LanguageToggle className="hidden md:inline-flex" />
       </div>
 
       {!disease ? (

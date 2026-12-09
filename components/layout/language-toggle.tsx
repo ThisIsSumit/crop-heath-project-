@@ -17,11 +17,9 @@ const LABELS: Record<Lang, { short: string; full: string }> = {
  */
 export function LanguageToggle({
   className,
-  layoutId = "lang-pill",
   collapse = false,
 }: {
   className?: string;
-  layoutId?: string;
   collapse?: boolean;
 }) {
   const { lang, setLang, t } = useLanguage();
@@ -40,15 +38,22 @@ export function LanguageToggle({
           <span aria-hidden>{LABELS[other].short}</span>
         </button>
       )}
-      <SegmentedToggle className={cn(collapse && "hidden min-[400px]:inline-flex", className)} layoutId={layoutId} />
+      <SegmentedToggle className={cn(collapse && "hidden min-[400px]:inline-flex", className)} />
     </>
   );
 }
 
-function SegmentedToggle({ className, layoutId }: { className?: string; layoutId: string }) {
+function SegmentedToggle({ className }: { className?: string }) {
   const { lang, setLang, t } = useLanguage();
   return (
     <div role="radiogroup" aria-label={t.nav.language} className={cn("relative inline-flex rounded-full border border-forest/15 bg-white p-1", className)}>
+      <motion.span
+        aria-hidden
+        className="pointer-events-none absolute left-1 top-1 h-10 w-11 rounded-full bg-forest"
+        initial={false}
+        animate={{ x: lang === "en" ? 0 : "100%" }}
+        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+      />
       {LANGUAGES.map((code) => {
         const active = lang === code;
         return (
@@ -61,17 +66,10 @@ function SegmentedToggle({ className, layoutId }: { className?: string; layoutId
             title={LABELS[code].full}
             onClick={() => setLang(code)}
             className={cn(
-              "relative z-10 inline-flex h-10 min-w-11 items-center justify-center rounded-full px-3 text-sm font-semibold transition-colors duration-300 focus-visible:ring-4 focus-visible:ring-leaf/30 focus-visible:outline-none",
+              "relative z-10 inline-flex h-10 w-11 shrink-0 items-center justify-center rounded-full px-0 text-sm font-semibold transition-colors duration-300 focus-visible:ring-4 focus-visible:ring-leaf/30 focus-visible:outline-none",
               active ? "text-white" : "text-forest hover:text-forest-deep",
             )}
           >
-            {active && (
-              <motion.span
-                layoutId={layoutId}
-                className="absolute inset-0 -z-10 rounded-full bg-forest"
-                transition={{ type: "spring", stiffness: 420, damping: 34 }}
-              />
-            )}
             <span aria-hidden>{LABELS[code].short}</span>
             <span className="sr-only">{LABELS[code].full}</span>
           </button>

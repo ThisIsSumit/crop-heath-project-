@@ -118,7 +118,7 @@ export function SiteHeader() {
                 </Button>
                 <div className="flex items-center justify-between rounded-2xl bg-white p-3">
                   <span className="text-sm font-semibold text-muted">{t.nav.language}</span>
-                  <LanguageToggle layoutId="lang-pill-mobile" />
+                  <LanguageToggle />
                 </div>
               </div>
             </SheetContent>
