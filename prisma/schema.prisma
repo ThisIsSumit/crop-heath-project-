@@ -1,0 +1,183 @@
+// Phal Swasthya Saathi — database schema
+// Target: Supabase PostgreSQL. DATABASE_URL uses the pooler at runtime,
+// DIRECT_URL is used by `prisma migrate`.
+
+generator client {
+  provider      = "prisma-client-js"
+  // "native" for local dev, rhel-openssl-3.0.x for Netlify / AWS Lambda style serverless hosts.
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum CropCategory {
+  TEMPERATE
+  SUBTROPICAL
+  NUTS_AND_OTHERS
+}
+
+enum DiseaseCategory {
+  FUNGAL
+  BACTERIAL
+  VIRAL
+  PEST
+  OTHER
+}
+
+enum ManagementType {
+  CULTURAL
+  BIOLOGICAL
+  CHEMICAL
+  PREVENTION
+  EXPERT
+}
+
+enum PlantPart {
+  LEAF
+  FRUIT
+  STEM
+  BRANCH
+  ROOT
+  OTHER
+}
+
+model Crop {
+  id               String       @id @default(cuid())
+  name             String
+  hindiName        String
+  slug             String       @unique
+  description      String
+  hindiDescription String
+  category         CropCategory
+  imageUrl         String
+  imageCredit      String?
+  imageSourceUrl   String?
+  sortOrder        Int          @default(0)
+  createdAt        DateTime     @default(now())
+
+  diseases  Disease[]
+  diagnoses Diagnosis[]
+
+  @@index([category])
+}
+
+/// `id` is a readable slug such as "apple-scab", used directly in URLs.
+model Disease {
+  id               String          @id
+  cropId           String
+  name             String
+  hindiName        String
+  scientificName   String
+  category         DiseaseCategory
+  description      String
+  hindiDescription String
+  causes           String
+  hindiCauses      String
+  affectedParts    PlantPart[]
+  imageUrl         String?
+  imageCredit      String?
+  imageSourceUrl   String?
+  createdAt        DateTime        @default(now())
+
+  crop        Crop         @relation(fields: [cropId], references: [id], onDelete: Cascade)
+  symptoms    Symptom[]
+  managements Management[]
+  sources     Source[]
+  diagnoses   Diagnosis[]
+
+  @@index([cropId])
+  @@index([category])
+}
+
+model Symptom {
+  id               String @id @default(cuid())
+  diseaseId        String
+  description      String
+  hindiDescription String
+  sortOrder        Int    @default(0)
+
+  disease Disease @relation(fields: [diseaseId], references: [id], onDelete: Cascade)
+
+  @@index([diseaseId])
+}
+
+model Management {
+  id               String         @id @default(cuid())
+  diseaseId        String
+  type             ManagementType
+  description      String
+  hindiDescription String
+  sortOrder        Int            @default(0)
+
+  disease Disease @relation(fields: [diseaseId], references: [id], onDelete: Cascade)
+
+  @@index([diseaseId, type])
+}
+
+model Source {
+  id           String @id @default(cuid())
+  diseaseId    String
+  title        String
+  url          String
+  organization String
+
+  disease Disease @relation(fields: [diseaseId], references: [id], onDelete: Cascade)
+
+  @@index([diseaseId])
+}
+
+model Diagnosis {
+  id           String    @id @default(cuid())
+  cropId       String
+  diseaseId    String?
+  imageName    String
+  affectedPart PlantPart
+  /// 0–1. Simulated while isDemo is true.
+  confidence   Float
+  isDemo       Boolean   @default(true)
+  provider     String    @default("mock")
+  /// Other candidate diseases: [{ diseaseId, confidence }]
+  alternatives Json?
+  /// What the provider concluded. Null on rows created before outcomes existed.
+  outcome      DiagnosisOutcome?
+  /// Short description of the visible signs, written by a real model (null for the demo provider).
+  observation   String?
+  observationHi String?
+  /// Anonymous per-browser key (httpOnly cookie) used to show "your recent scans" without accounts.
+  clientKey    String?
+  createdAt    DateTime  @default(now())
+
+  crop    Crop            @relation(fields: [cropId], references: [id], onDelete: Cascade)
+  disease Disease?        @relation(fields: [diseaseId], references: [id], onDelete: SetNull)
+  image   DiagnosisImage?
+
+  @@index([clientKey, createdAt])
+}
+
+enum DiagnosisOutcome {
+  /// A documented disease matches the photo.
+  MATCH
+  /// Signs are visible but none of the documented diseases fits confidently.
+  NO_MATCH
+  /// The plant part looks healthy.
+  HEALTHY
+  /// The photo does not show the selected crop or plant part clearly enough.
+  UNCLEAR_PHOTO
+  /// The crop has no disease records to compare against.
+  NO_RECORDS
+}
+
+/// Uploaded photo, stored separately so diagnosis lists stay light.
+model DiagnosisImage {
+  id          String @id @default(cuid())
+  diagnosisId String @unique
+  mimeType    String
+  size        Int
+  data        Bytes
+
+  diagnosis Diagnosis @relation(fields: [diagnosisId], references: [id], onDelete: Cascade)
+}

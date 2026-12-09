@@ -1,0 +1,65 @@
+"use client";
+
+import { ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { LogoMark } from "@/components/shared/logo";
+import { INFORMATION_SOURCES } from "@/lib/content/information-sources";
+import { useLanguage } from "@/lib/i18n/provider";
+import { NAV_LINKS } from "./nav-links";
+
+export function SiteFooter() {
+  const { t, l } = useLanguage();
+  return (
+    <footer className="mt-24 bg-forest-deep text-white/85">
+      <div className="container-page grid gap-12 py-16 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <div className="flex items-center gap-3">
+            <LogoMark className="size-10 ring-1 ring-white/15 rounded-xl" />
+            <span className="flex flex-col leading-tight">
+              <span lang="hi" className="font-devanagari text-lg font-bold text-white">फल स्वास्थ्य साथी</span>
+              <span className="text-xs text-white/60">Phal Swasthya Saathi</span>
+            </span>
+          </div>
+          <p className="mt-4 max-w-xs text-sm text-white/70">{t.footer.tagline}</p>
+        </div>
+
+        <nav aria-label="Footer" className="md:col-span-2">
+          <h2 className="text-sm font-semibold tracking-wide text-sun uppercase">{t.footer.explore}</h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            {NAV_LINKS.map(({ href, key }) => (
+              <li key={href}>
+                <Link href={href} className="hover:text-white hover:underline underline-offset-4">{t.nav[key]}</Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/diagnosis" className="hover:text-white hover:underline underline-offset-4">{t.nav.scan}</Link>
+            </li>
+            <li>
+              <Link href="/about#credits" className="hover:text-white hover:underline underline-offset-4">{t.footer.credits}</Link>
+            </li>
+          </ul>
+        </nav>
+
+        <div className="md:col-span-6">
+          <h2 className="text-sm font-semibold tracking-wide text-sun uppercase">{t.footer.sources}</h2>
+          <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+            {INFORMATION_SOURCES.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-start gap-1.5 hover:text-white hover:underline underline-offset-4" title={t.common.newTab}>
+                  <span>{l(s.name, s.hindiName)}</span>
+                  <ExternalLink className="mt-0.5 size-3 shrink-0 opacity-60" aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <div className="container-page flex flex-col gap-3 py-6 text-xs text-white/60 md:flex-row md:items-start md:justify-between">
+          <p className="max-w-3xl">{t.footer.disclaimer}</p>
+          <p className="shrink-0">© {new Date().getFullYear()} {t.footer.rights}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,332 @@
+{
+  "crop:apple": {
+    "file": "apple.jpg",
+    "credit": "AS Photography from Poland · CC BY 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fresh_ripe_apples_on_a_tree_(54015357813).jpg"
+  },
+  "crop:pear": {
+    "file": "pear.jpg",
+    "credit": "Treysam · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pear_fruit_hanging_on_a_pear_plant.jpg"
+  },
+  "crop:peach": {
+    "file": "peach.jpg",
+    "credit": "Jack Dykinga, USDA · Public domain · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Autumn_Red_peaches.jpg"
+  },
+  "crop:plum": {
+    "file": "plum.jpg",
+    "credit": "Silverije · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C5%A0ljiva_%C4%8Ca%C4%8Danska_najbolja.JPG"
+  },
+  "crop:apricot": {
+    "file": "apricot.jpg",
+    "credit": "Fir0002 · CC BY-SA 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apricots.jpg"
+  },
+  "crop:cherry": {
+    "file": "cherry.jpg",
+    "credit": "Rodhullandemu · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wild_cherry,_Magazine_Road,_Bromborough_3.jpg"
+  },
+  "crop:kiwi": {
+    "file": "kiwi.jpg",
+    "credit": "Luc Viatour · CC BY-SA 2.5 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg"
+  },
+  "crop:strawberry": {
+    "file": "strawberry.jpg",
+    "credit": "Artur Rutkowski alienowicz · CC0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fresh_strawberries_(Unsplash).jpg"
+  },
+  "crop:pomegranate": {
+    "file": "pomegranate.jpg",
+    "credit": "Julianruizp · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pomegranate_fruit_and_flower_(Punica_granatum)_%E2%80%93_Mediterranean_Symbol_in_Shkod%C3%ABr.jpg"
+  },
+  "crop:mango": {
+    "file": "mango.jpg",
+    "credit": "Denis kasozi · CC BY 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mangoes_hanging_on_the_tree._10.jpg"
+  },
+  "crop:litchi": {
+    "file": "litchi.jpg",
+    "credit": "Asit K. Ghosh Thaumaturgist · CC BY-SA 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lychee_Mauritius05_Asit.jpg"
+  },
+  "crop:guava": {
+    "file": "guava.jpg",
+    "credit": "NanaYawBotar · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unripe_guava_fruit.jpg"
+  },
+  "crop:citrus": {
+    "file": "citrus.jpg",
+    "credit": "Hans Hillewaert · CC BY-SA 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citrus_x_limon_(Outjo).jpg"
+  },
+  "crop:orange": {
+    "file": "orange.jpg",
+    "credit": "Ivar Leidus · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg"
+  },
+  "crop:galgal": {
+    "file": "galgal.jpg",
+    "credit": "Rajani Gairshail · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galgal_(hill_lemon)_in_Kullu_district,_Himachal_Pradesh,_India,2.jpg"
+  },
+  "crop:amla": {
+    "file": "amla.jpg",
+    "credit": "Lalithamba from India · CC BY 2.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fruits_of_Phyllanthus_emblica_L._-_Flickr_-_lalithamba.jpg"
+  },
+  "crop:walnut": {
+    "file": "walnut.jpg",
+    "credit": "Yercaud-elango · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juglans_regia-4-xavier_cottage-yercaud-salem-India.jpg"
+  },
+  "crop:almond": {
+    "file": "almond.jpg",
+    "credit": "Ivar Leidus · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg"
+  },
+  "crop:persimmon": {
+    "file": "persimmon.jpg",
+    "credit": "Minja Klarić · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Persimmon_fruit_in_Dabrica,_Bosnia_and_Herzegovina_(2022)-bs.jpg"
+  },
+  "crop:grapes": {
+    "file": "grapes.jpg",
+    "credit": "Pinot noir 76 · CC BY 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bunches_of_grapes_on_vines_at_Trinity_Hill_vineyard_in_the_Gimblett_Gravels_region_Hawkes_Bay_NZ_13-15Feb08.jpg"
+  },
+  "crop:loquat": {
+    "file": "loquat.jpg",
+    "credit": "Katorisi · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Japanese_Loquat,_Minamiboso_city,_Japan.jpg"
+  },
+  "crop:olive": {
+    "file": "olive.jpg",
+    "credit": "Aracuano · CC BY-SA 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Olive_fruit_on_the_branch_(2007).jpg"
+  },
+  "crop:pecan": {
+    "file": "pecan.jpg",
+    "credit": "This image was originally posted to Flickr by Dobbi at https://flickr.com/photos/78223339@N00/15025997. It was reviewed  · CC BY 2.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pecan-nuts-on-tree.jpg"
+  },
+  "disease:apple-scab": {
+    "file": "apple-scab.jpg",
+    "credit": "Rasbak · CC BY-SA 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schurft_bij_appel_(Venturia_inaequalis_on_Malus_domestica_%27Schone_van_Boskoop%27).jpg"
+  },
+  "disease:apple-marssonina-blotch": {
+    "file": "apple-marssonina-blotch.jpg",
+    "credit": "Jimhue · CC0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marssonina_blotch_on_a_%27Rome%27_apple_leaf.jpg"
+  },
+  "disease:apple-powdery-mildew": {
+    "file": "apple-powdery-mildew.jpg",
+    "credit": "megachile · CC0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Podosphaera_leucotricha_(Detroit,_USA)_1.jpg"
+  },
+  "disease:apple-woolly-aphid": {
+    "file": "apple-woolly-aphid.jpg",
+    "credit": "Sanjay Acharya · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woolly_Aphids.jpg"
+  },
+  "disease:pear-scab": {
+    "file": "pear-scab.jpg",
+    "credit": "Jerzy Opioła · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Venturia_pyrina_DK59_(2).jpg"
+  },
+  "disease:peach-leaf-curl": {
+    "file": "peach-leaf-curl.jpg",
+    "credit": "Giancarlo Dessì · CC BY-SA 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taphrina_deformans_1.jpg"
+  },
+  "disease:peach-brown-rot": {
+    "file": "peach-brown-rot.jpg",
+    "credit": "m.borden · CC BY-SA 2.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peach-_Monilinia_fruit_rot_(Brown_rot)_-_52306065835.jpg"
+  },
+  "disease:plum-brown-rot": {
+    "file": "plum-brown-rot.jpg",
+    "credit": "Holger Krisp · CC BY 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monilinia-fruchtfaeule.jpg"
+  },
+  "disease:apricot-shot-hole": {
+    "file": "apricot-shot-hole.jpg",
+    "credit": "Jerzy Opioła · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stigmina_carpophila_a1_(4).jpg"
+  },
+  "disease:cherry-leaf-spot": {
+    "file": "cherry-leaf-spot.jpg",
+    "credit": "Jerzy Opioła · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blumeriella_jaapii_a2_(2).jpg"
+  },
+  "disease:cherry-bacterial-canker": {
+    "file": "cherry-bacterial-canker.jpg",
+    "credit": "Rosser1954 · CC BY-SA 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bacterial_Canker_-_Gummosis_on_Cherry.JPG"
+  },
+  "disease:strawberry-grey-mould": {
+    "file": "strawberry-grey-mould.jpg",
+    "credit": "Rasbak · CC BY-SA 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aardbei_Lambada_vruchtrot_Botrytis_cinerea.jpg"
+  },
+  "disease:mango-anthracnose": {
+    "file": "mango-anthracnose.jpg",
+    "credit": "Scot Nelson · CC0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mango_(Mangifera_indica)_Bacterial_black_spot_caused_by_Xanthomonas_citri_pv._mangiferae_indicae_(40801093005).jpg"
+  },
+  "disease:mango-powdery-mildew": {
+    "file": "mango-powdery-mildew.jpg",
+    "credit": "Scot Nelson, Wayne Nishijima · Public domain · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mango_powdery_mildew_flowers_2.jpg"
+  },
+  "disease:mango-malformation": {
+    "file": "mango-malformation.jpg",
+    "credit": "Liu F, Wu J-b, Zhan R-l and Ou X-c (Key Laboratory of Tropical Fruit Biology, Chinese Academy of Tropical Agricultural S · CC BY 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mango_Buds_infected_by_Fusarium_mangiferae.jpg"
+  },
+  "disease:citrus-canker": {
+    "file": "citrus-canker.jpg",
+    "credit": "Scot Nelson · CC0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xanthomonas_axonopodis_P8210077_(8232130179).jpg"
+  },
+  "disease:citrus-greening": {
+    "file": "citrus-greening.jpg",
+    "credit": "USDAgov · Public domain · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citrus_Greening_(20120201-APHIS-DB-0059).jpg"
+  },
+  "disease:guava-fruit-fly": {
+    "file": "guava-fruit-fly.jpg",
+    "credit": "Unknown author · Public domain · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bactrocera_dorsalis.jpg"
+  },
+  "disease:grape-downy-mildew": {
+    "file": "grape-downy-mildew.jpg",
+    "credit": "Rude · CC BY-SA 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mildew-back.JPG"
+  },
+  "disease:grape-powdery-mildew": {
+    "file": "grape-powdery-mildew.jpg",
+    "credit": "Unknown author · CC BY-SA 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:UncinulaNecatorOnGrapes.jpg"
+  },
+  "disease:walnut-anthracnose": {
+    "file": "walnut-anthracnose.jpg",
+    "credit": "carnifex · CC BY 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ophiognomonia_leptostyla_282882346.jpg"
+  },
+  "disease:olive-peacock-spot": {
+    "file": "olive-peacock-spot.jpg",
+    "credit": "No machine-readable author provided. Eric.Coffinet~commonswiki assumed (based on copyright claims). · Public domain · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spilocaea_oleagina.jpg"
+  },
+  "crop:papaya": {
+    "file": "papaya.jpg",
+    "credit": "Gkm563 · CC0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Papaya_(Carica_papaya)_tree_with_green_and_ripening_yellow_fruits,_India.jpg"
+  },
+  "crop:jackfruit": {
+    "file": "jackfruit.jpg",
+    "credit": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would m · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jackfruit_Ripe_Tree_Balamuri_Coorg_Feb24_D72_25699.jpg"
+  },
+  "crop:ber": {
+    "file": "ber.jpg",
+    "credit": "Gaurav Dhwaj Khadka · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ber_2.jpg"
+  },
+  "crop:karonda": {
+    "file": "karonda.jpg",
+    "credit": "Sm faysal · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carissa_carandas_fruit_from_Bangladesh_3.jpg"
+  },
+  "crop:fig": {
+    "file": "fig.jpg",
+    "credit": "Stefan Thiesen · CC BY-SA 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ripe_fig_fruit_on_tree_(Ficus_Carica)_in_Southern_France.JPG"
+  },
+  "crop:sapota": {
+    "file": "sapota.jpg",
+    "credit": "Rison Thumboor from Thrissur, India · CC BY 2.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chikoo,_Sapodilla,_Noseberry,_Mudapples_(Manilkara_zapota)_%E0%B4%B8%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%8B%E0%B4%9F%E0%B5%8D%E0%B4%9F._(39254772404).jpg"
+  },
+  "crop:bael": {
+    "file": "bael.jpg",
+    "credit": "Gayatree Tripathy · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woodapple_(Bael).jpg"
+  },
+  "crop:jamun": {
+    "file": "jamun.jpg",
+    "credit": "Adityamadhav83 · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:(Syzygium_cumini)_Jamun_fruits_at_Vivekanada_Park_in_Kakinada.jpg"
+  },
+  "crop:grapefruit": {
+    "file": "grapefruit.jpg",
+    "credit": "Syrio · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trauttmansdorff_gardens_-_Citrus_x_paradisi_01.JPG"
+  },
+  "crop:banana": {
+    "file": "banana.jpg",
+    "credit": "geoff mckay from Palmerston North, New Zealand · CC BY 2.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banana_Plant_-_Musa_%27Mon_Mari%27_(49370766831).jpg"
+  },
+  "crop:hazelnut": {
+    "file": "hazelnut.jpg",
+    "credit": "Anne Burgess · CC BY-SA 2.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hazel_Nuts_(Corylus_avellana)_-_geograph.org.uk_-_6562241.jpg"
+  },
+  "disease:kiwi-bacterial-canker": {
+    "file": "kiwi-bacterial-canker.jpg",
+    "credit": "Bevan Weir · CC BY 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pseudomonas_syringae_pv._actinidiae_Takikawa_et_al._1989.jpg"
+  },
+  "disease:galgal-citrus-leaf-miner": {
+    "file": "galgal-citrus-leaf-miner.jpg",
+    "credit": "Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citrus_leaf_miner.jpg"
+  },
+  "disease:galgal-citrus-scab": {
+    "file": "galgal-citrus-scab.jpg",
+    "credit": "Scot Nelson from USA · CC0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fungal_scab_of_rough_lemon_(9504944200).jpg"
+  },
+  "disease:pecan-scab": {
+    "file": "pecan-scab.jpg",
+    "credit": "Sealox · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pecan_scab.jpg"
+  },
+  "disease:papaya-ringspot": {
+    "file": "papaya-ringspot.jpg",
+    "credit": "Plant pests and diseases · CC0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Papaya_(Carica_papaya)-_Papaya_ringspot_virus_(PRSV)_-_42337241695.jpg"
+  },
+  "disease:banana-panama-wilt": {
+    "file": "banana-panama-wilt.jpg",
+    "credit": "Scot Nelson · CC0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banana_(variety-_Koa_e%27_Kea)-_Fusarium_wilt_(Panama_disease).jpg"
+  },
+  "disease:banana-bunchy-top": {
+    "file": "banana-bunchy-top.jpg",
+    "credit": "State of Hawaii · Public domain · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banana_Bunch_Top_Virus.jpg"
+  },
+  "disease:fig-rust": {
+    "file": "fig-rust.jpg",
+    "credit": "Plant pests and diseases · CC0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fig_rust_-_8233470656.jpg"
+  },
+  "disease:litchi-erinose-mite": {
+    "file": "litchi-erinose-mite.jpg",
+    "credit": "Forest and Kim Starr · CC BY 3.0 us · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Starr-180406-0776-Litchi_chinensis-leaves_with_erinose_mite-DOFAW_Arboretum_Hilo-Hawaii_(27498324628).jpg"
+  },
+  "disease:hazelnut-big-bud-mite": {
+    "file": "hazelnut-big-bud-mite.jpg",
+    "credit": "Stephen James McWilliam · CC0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phytoptus_avellanae_(Liverpool,_UK).jpg"
+  }
+}

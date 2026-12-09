@@ -1,0 +1,17 @@
+{
+  "site:hero-orchard": {
+    "file": "hero-orchard.jpg",
+    "credit": "Rajani Gairshail · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apple_orchards_during_vegetative_stage_in_Kullu_district,_Himachal_Pradesh.jpg"
+  },
+  "site:hero-harvest": {
+    "file": "hero-harvest.jpg",
+    "credit": "Nomadicmonksaraji · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_Harvesting_Apples_in_an_Orchard,_Nankhari,_Himachal_Pradesh.jpg"
+  },
+  "site:snow-orchard": {
+    "file": "snow-orchard.jpg",
+    "credit": "UnpetitproleX · CC BY-SA 4.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orchards_in_snow,_Sangla,_Himachal_Pradesh,_India.jpg"
+  }
+}
