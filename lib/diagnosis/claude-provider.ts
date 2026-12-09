@@ -14,7 +14,7 @@ const MODEL = process.env.CLAUDE_MODEL?.trim() || "claude-opus-5-5";
 let client: Anthropic | null = null;
 function getClient() {
   // Reads ANTHROPIC_API_KEY from the environment. Keep the key server-side only.
-  client ??= new Anthropic({ timeout: 45_000, maxRetries: 1 });
+  client ??= new Anthropic({ timeout: 25_000, maxRetries: 1 }) // two attempts fit the 60s route limit;
   return client;
 }
 

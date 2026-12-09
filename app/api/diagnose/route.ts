@@ -5,6 +5,9 @@ import { getDiagnosisProvider } from "@/lib/diagnosis/providers";
 import { runDiagnosis } from "@/lib/diagnosis/service";
 import { diagnoseFieldsSchema } from "@/lib/validation/schemas";
 
+/** Vision calls can take several seconds; allow up to 60s (the Vercel Hobby ceiling without Fluid compute). */
+export const maxDuration = 60;
+
 /**
  * POST /api/diagnose (multipart/form-data: image, cropSlug, affectedPart)
  * Identifies the disease with the configured provider (Gemini or Claude vision, or the labelled demo) and stores the result.

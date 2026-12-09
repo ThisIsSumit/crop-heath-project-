@@ -5,8 +5,8 @@ import { CROP_CATEGORIES, DISEASE_CATEGORIES, PLANT_PARTS } from "@/lib/types";
 export const IMAGE_RULES = {
   /** Largest original photo the browser accepts before compressing it. */
   maxOriginalBytes: 15 * 1024 * 1024,
-  /** Largest body the API accepts (serverless hosts cap request bodies at ~6 MB). */
-  maxUploadBytes: 5 * 1024 * 1024,
+  /** Largest body the API accepts. Vercel rejects request bodies over 4.5 MB, so keep headroom for the form fields. */
+  maxUploadBytes: 4 * 1024 * 1024,
   acceptedMimeTypes: ["image/jpeg", "image/png", "image/webp"] as const,
   acceptedExtensions: [".jpg", ".jpeg", ".png", ".webp"] as const,
   /** Longest edge after in-browser resizing. */

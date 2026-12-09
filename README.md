@@ -131,12 +131,24 @@ Notes for serverless hosts (Bolt.new deploys run on Netlify):
 - `prisma/schema.prisma` already lists `binaryTargets = ["native", "rhel-openssl-3.0.x"]`, so the
   Prisma engine works on the host's Linux runtime.
 - Photos are resized in the browser to at most 1600 px before upload, and the server accepts at
-  most **5 MB** per upload to stay under the host's request body limit. Growers can pick photos
+  most **4 MB** per upload to stay under the host's request body limit. Growers can pick photos
   up to 15 MB; they are shrunk before sending.
-- A vision call usually takes a few seconds but can take longer. The SDK timeout is 45 seconds;
-  make sure the host's function timeout allows that (Netlify's default synchronous limit is short,
-  so raise it in the site settings if scans time out).
-- The same build also works on Vercel or any Node host with `npm run build && npm start`.
+- A vision call usually takes a few seconds. Each attempt times out after 25 seconds (two attempts
+  at most), and `/api/diagnose` declares `maxDuration = 60`. On Netlify, raise the synchronous
+  function limit in the site settings if scans time out.
+- Any Node host works with `npm run build && npm start`.
+
+### Deploying on Vercel
+
+1. Import the GitHub repository into Vercel. It detects Next.js.
+2. In Project Settings → Environment Variables, add `DATABASE_URL` (Supabase transaction pooler,
+   port 6543, with `?pgbouncer=true`), `DIRECT_URL` (session pooler, port 5432) and
+   `GEMINI_API_KEY`, all with your real password and key. Tick Production and Preview.
+3. Vercel runs the `vercel-build` script, which applies migrations (`prisma migrate deploy`) and
+   loads the crop and disease data (`prisma db seed`, safe to re-run) before `next build`. No manual
+   database step is needed. Every push to `main` deploys again.
+4. `vercel.json` pins functions to Singapore (`sin1`), next to a Supabase project in
+   `ap-southeast-1`. Change it if your database lives elsewhere.
 
 ## Environment variables
 

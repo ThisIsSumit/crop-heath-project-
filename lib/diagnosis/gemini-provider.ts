@@ -47,7 +47,8 @@ function getClient() {
   client ??= new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY?.trim(),
     httpOptions: {
-      timeout: 45_000,
+      // Two 25s attempts stay inside the 60s function limit set on /api/diagnose.
+      timeout: 25_000,
       // One retry at most: when the free daily quota runs out, the grower should hear so quickly.
       retryOptions: { attempts: 2 },
       ...(process.env.GEMINI_BASE_URL ? { baseUrl: process.env.GEMINI_BASE_URL } : {}),
