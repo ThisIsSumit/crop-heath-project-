@@ -104,13 +104,16 @@ export function PhotoDropzone({
             {/* eslint-disable-next-line @next/next/no-img-element -- local object URL preview */}
             <img src={preview} alt={t.scanner.previewAlt} className="aspect-[4/3] w-full object-contain" />
             {scanning && (
+              // Sweeps with a transform (not `top`) so it never triggers layout on slow phones.
               <motion.div
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 h-24 bg-gradient-to-b from-transparent via-sun/35 to-transparent"
-                initial={{ top: "-25%" }}
-                animate={{ top: "100%" }}
+                className="pointer-events-none absolute inset-0"
+                initial={{ y: "-25%" }}
+                animate={{ y: "100%" }}
                 transition={{ duration: 1.6, repeat: Infinity, ease: "linear" }}
-              />
+              >
+                <div className="h-24 bg-gradient-to-b from-transparent via-sun/35 to-transparent" />
+              </motion.div>
             )}
             {!scanning && (
               <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-t from-black/70 to-transparent p-3 pt-10">
@@ -118,10 +121,10 @@ export function PhotoDropzone({
                   {file?.name}
                 </p>
                 <div className="flex gap-2">
-                  <Button type="button" size="sm" variant="outline" onClick={() => browseRef.current?.click()}>
+                  <Button type="button" size="sm" variant="outline" className="h-11 sm:h-9" onClick={() => browseRef.current?.click()}>
                     <RefreshCw /> {t.scanner.replace}
                   </Button>
-                  <Button type="button" size="icon" variant="outline" className="size-9" onClick={onRemove} aria-label={t.scanner.remove}>
+                  <Button type="button" size="icon" variant="outline" className="size-11 sm:size-9" onClick={onRemove} aria-label={t.scanner.remove}>
                     <Trash2 />
                   </Button>
                 </div>
@@ -142,17 +145,17 @@ export function PhotoDropzone({
             onDrop={onDrop}
             aria-describedby={describedBy}
             className={cn(
-              "flex aspect-[4/3] flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 text-center transition-colors duration-300",
+              "flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-8 text-center transition-colors duration-300 sm:px-6 sm:py-10 lg:aspect-[4/3] lg:py-0",
               dragging ? "border-leaf bg-leaf-soft" : "border-forest/20 bg-cream",
               invalid && "border-destructive/60 bg-[#fdf3f1]",
             )}
           >
-            <span className="mb-4 inline-flex size-16 items-center justify-center rounded-2xl bg-white text-forest shadow-card">
-              <ImagePlus className="size-8" aria-hidden />
+            <span className="mb-3 inline-flex size-14 items-center justify-center rounded-2xl bg-white text-forest shadow-card sm:mb-4 sm:size-16">
+              <ImagePlus className="size-7 sm:size-8" aria-hidden />
             </span>
             <p className="hidden text-lg font-semibold text-ink sm:block">{t.scanner.dropTitle}</p>
             <p className="hidden text-sm text-muted sm:block">{t.scanner.dropOr}</p>
-            <div className="mt-3 flex flex-wrap justify-center gap-2">
+            <div className="mt-3 flex w-full flex-col gap-2 min-[400px]:w-auto min-[400px]:flex-row min-[400px]:flex-wrap min-[400px]:justify-center">
               <Button type="button" variant="outline" onClick={() => browseRef.current?.click()}>
                 <Upload /> {t.scanner.browse}
               </Button>

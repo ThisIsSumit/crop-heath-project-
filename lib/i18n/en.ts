@@ -251,7 +251,7 @@ export const en = {
         short: "Photo unclear",
         title: "We could not read this photo",
         body: (crop: string) =>
-          `The photo does not clearly show the affected part of a ${crop} plant. Take a close photo in daylight that fills the frame with the affected leaf, fruit or branch, and try again.`,
+          `The photo does not clearly show the affected part of your ${crop} plant. Take a close photo in daylight that fills the frame with the affected leaf, fruit or branch, and try again.`,
       },
     },
     compare: "Possibilities to compare",
@@ -286,13 +286,15 @@ export const en = {
       },
       {
         title: "How the scanner works",
-        body: "The crop library, disease library and scan history all come from a real database. When the server has an AI vision key configured, the scanner identifies the disease in your photo with Claude's vision model, choosing only among the diseases documented in our records, and describes what it saw in Hindi and English. Without a key it shows clearly labelled demo results. Either way, a result is a suggestion to confirm with an expert.",
+        body: "The crop library, disease library and scan history all come from a real database. When the server has an AI vision key configured, the scanner identifies the disease in your photo with an AI vision model (Google Gemini on its free tier, or Claude), choosing only among the diseases documented in our records, and describes what it saw in Hindi and English. Without a key it shows clearly labelled demo results. Either way, a result is a suggestion to confirm with an expert.",
       },
     ],
     sourcesTitle: "Information sources",
     sourcesBody:
       "Disease records summarise information from the institutions below. Each disease page links to the exact pages used.",
     creditsTitle: "Photo credits",
+    creditsShowAll: (n: number) => `Show all ${n} credits`,
+    creditsShowLess: "Show fewer credits",
     creditsBody: "Photos are used under open licences from Wikimedia Commons. Click a credit to see the original file and licence.",
     disclaimerTitle: "Disclaimer",
   },

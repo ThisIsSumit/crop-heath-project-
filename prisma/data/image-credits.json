@@ -328,5 +328,10 @@
     "file": "hazelnut-big-bud-mite.jpg",
     "credit": "Stephen James McWilliam · CC0 · Wikimedia Commons",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phytoptus_avellanae_(Liverpool,_UK).jpg"
+  },
+  "disease:grapefruit-citrus-leaf-miner": {
+    "file": "galgal-citrus-leaf-miner.jpg",
+    "credit": "Toby Hudson · CC BY-SA 3.0 · Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citrus_leaf_miner.jpg"
   }
 }

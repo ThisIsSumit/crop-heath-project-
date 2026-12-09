@@ -65,7 +65,7 @@ export function DiagnosisReport({ id }: { id: string }) {
         ) : (
           <span />
         )}
-        <LanguageToggle layoutId="lang-pill-report" />
+        <LanguageToggle layoutId="lang-pill-report" className="hidden md:inline-flex" />
       </div>
 
       {report.isDemo && (
@@ -84,16 +84,16 @@ export function DiagnosisReport({ id }: { id: string }) {
         </motion.aside>
       )}
 
-      <section className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,26rem)_1fr]">
-        {/* Uploaded photo and scan details */}
-        <div className="rounded-3xl border border-line bg-white p-3 shadow-card">
+      <section className="mt-6 grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+        {/* Uploaded photo and scan details: a compact row on phones and tablets, a full card beside the result on desktop */}
+        <div className="flex min-w-0 gap-3 rounded-3xl border border-line bg-white p-3 shadow-card sm:gap-4 lg:block">
           {/* eslint-disable-next-line @next/next/no-img-element -- dynamic API image */}
           <img
             src={report.imageUrl}
             alt={t.diagnosis.uploadedPhoto}
-            className="aspect-[4/3] w-full rounded-2xl bg-cream object-cover"
+            className="aspect-square w-28 shrink-0 rounded-2xl bg-cream object-cover sm:aspect-[4/3] sm:w-56 lg:w-full"
           />
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 p-3 pt-4 text-sm">
+          <dl className="grid min-w-0 flex-1 grid-cols-1 content-center gap-x-4 gap-y-2 py-1 text-sm sm:grid-cols-2 sm:gap-y-3 lg:p-3 lg:pt-4">
             <div>
               <dt className="text-muted">{t.diagnosis.crop}</dt>
               <dd className="font-semibold text-ink">{l(report.crop.name, report.crop.hindiName)}</dd>
@@ -102,7 +102,7 @@ export function DiagnosisReport({ id }: { id: string }) {
               <dt className="text-muted">{t.diagnosis.part}</dt>
               <dd className="font-semibold text-ink">{t.plantPart[report.affectedPart]}</dd>
             </div>
-            <div className="col-span-2">
+            <div className="sm:col-span-2">
               <dt className="text-muted">{t.diagnosis.scannedOn}</dt>
               <dd className="font-semibold text-ink">{scannedAt}</dd>
             </div>
@@ -110,7 +110,7 @@ export function DiagnosisReport({ id }: { id: string }) {
         </div>
 
         {/* Result */}
-        <div className="flex flex-col rounded-3xl border border-line bg-white p-6 shadow-card sm:p-8">
+        <div className="flex min-w-0 flex-col rounded-3xl border border-line bg-white p-5 shadow-card sm:p-8">
           {disease ? (
             <>
               <p className="text-sm font-semibold tracking-wide text-leaf uppercase">{labels.possible}</p>
@@ -174,7 +174,7 @@ export function DiagnosisReport({ id }: { id: string }) {
               </ul>
             </div>
           )}
-          <div className="mt-auto flex flex-wrap gap-3 pt-8">
+          <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row sm:flex-wrap [&>a]:w-full sm:[&>a]:w-auto">
             <Button asChild>
               <Link href={`/diagnosis?crop=${report.crop.slug}`}>
                 <ScanLine /> {t.diagnosis.scanAnother}
@@ -200,7 +200,7 @@ export function DiagnosisReport({ id }: { id: string }) {
           {disease.related.length > 0 && (
             <section className="mt-14" aria-labelledby="related-title">
               <h2 id="related-title" className="text-2xl font-bold text-ink">{t.diseaseDetail.related}</h2>
-              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                 {disease.related.map((d) => (
                   <DiseaseCard key={d.id} disease={d} compact />
                 ))}
@@ -230,7 +230,7 @@ function OutcomeNotice({ outcome, cropName }: { outcome: "NO_MATCH" | "HEALTHY" 
       >
         <Icon className="size-6" aria-hidden />
       </span>
-      <h1 className="mt-4 text-2xl font-bold text-ink sm:text-3xl">{copy.title}</h1>
+      <h1 className="mt-4 text-subheading font-bold text-ink">{copy.title}</h1>
       <p className="mt-2 max-w-prose text-muted">{copy.body(cropName)}</p>
     </div>
   );
@@ -263,7 +263,7 @@ function ReportSkeleton() {
     <div className="container-page py-8 sm:py-12">
       <Skeleton className="h-7 w-32 rounded-full" />
       <Skeleton className="mt-5 h-24 rounded-3xl" />
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,26rem)_1fr]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
         <Skeleton className="aspect-[4/3] rounded-3xl" />
         <div className="space-y-4 rounded-3xl border border-line bg-white p-8">
           <Skeleton className="h-5 w-40" />

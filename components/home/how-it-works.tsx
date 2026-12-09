@@ -10,7 +10,7 @@ const ICONS = [Sprout, Camera, BookOpenText];
 export function HowItWorks() {
   const { t } = useLanguage();
   return (
-    <section className="container-page py-16 sm:py-24" aria-labelledby="how">
+    <section className="container-page py-12 sm:py-20 lg:py-24" aria-labelledby="how">
       <Reveal>
         <SectionHeading eyebrow={t.home.howEyebrow} title={t.home.howTitle} className="sm:items-start" />
       </Reveal>

@@ -7,7 +7,7 @@ import { diagnoseFieldsSchema } from "@/lib/validation/schemas";
 
 /**
  * POST /api/diagnose (multipart/form-data: image, cropSlug, affectedPart)
- * Identifies the disease with the configured provider (Claude vision, or the labelled demo) and stores the result.
+ * Identifies the disease with the configured provider (Gemini or Claude vision, or the labelled demo) and stores the result.
  */
 export const POST = withErrorHandling(async (request: Request) => {
   if (!request.headers.get("content-type")?.includes("multipart/form-data")) {

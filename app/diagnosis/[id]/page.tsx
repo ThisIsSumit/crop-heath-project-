@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DiagnosisReport } from "@/components/diagnosis/diagnosis-report";
 
 export const metadata: Metadata = {
-  title: "Diagnosis report (demo)",
+  title: "Diagnosis report",
   robots: { index: false, follow: false },
 };
 

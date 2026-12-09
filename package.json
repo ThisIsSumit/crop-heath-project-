@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
+    "@google/genai": "^3.8.0",
     "@hookform/resolvers": "^7.0.12",
     "@netlify/plugin-nextjs": "^5.16.11",
     "@prisma/client": "^6.19.3",

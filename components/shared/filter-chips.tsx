@@ -20,7 +20,7 @@ export function FilterChips<V extends string>({
   layoutId: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+    <div role="radiogroup" aria-label={label} className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
       {options.map((option) => {
         const active = option.value === value;
         return (
@@ -31,7 +31,7 @@ export function FilterChips<V extends string>({
             aria-checked={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              "relative inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-300 focus-visible:ring-4 focus-visible:ring-leaf/30 focus-visible:outline-none",
+              "relative inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold sm:min-h-10 transition-colors duration-300 focus-visible:ring-4 focus-visible:ring-leaf/30 focus-visible:outline-none",
               active ? "border-forest text-white" : "border-line bg-white text-ink hover:border-leaf hover:text-forest",
             )}
           >

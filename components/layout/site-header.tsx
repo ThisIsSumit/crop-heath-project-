@@ -26,12 +26,15 @@ export function SiteHeader() {
       >
         {t.nav.skip}
       </a>
-      <div className="container-page flex h-16 items-center justify-between gap-4 lg:h-18">
-        <Link href="/" className="flex items-center gap-3 rounded-xl focus-visible:ring-4 focus-visible:ring-leaf/30 focus-visible:outline-none">
-          <LogoMark className="size-9 lg:size-10" />
-          <span className="flex flex-col leading-tight">
-            <span lang="hi" className="font-devanagari text-lg font-bold text-forest">फल स्वास्थ्य साथी</span>
-            <span className="text-xs font-medium tracking-wide text-muted">{t.nav.brandSub}</span>
+      <div className="container-page flex h-16 items-center justify-between gap-2 sm:gap-4 lg:h-18">
+        <Link
+          href="/"
+          className="flex min-h-11 min-w-0 items-center gap-2 rounded-xl focus-visible:ring-4 focus-visible:ring-leaf/30 focus-visible:outline-none sm:gap-3"
+        >
+          <LogoMark className="size-8 shrink-0 sm:size-9 lg:size-10" />
+          <span className="flex min-w-0 flex-col leading-tight whitespace-nowrap">
+            <span lang="hi" className="font-devanagari text-base font-bold text-forest sm:text-lg">फल स्वास्थ्य साथी</span>
+            <span className="hidden text-xs font-medium tracking-wide text-muted min-[400px]:block">{t.nav.brandSub}</span>
           </span>
         </Link>
 
@@ -61,16 +64,16 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <LanguageToggle />
-          <Button asChild size="sm" className="hidden sm:inline-flex">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <LanguageToggle collapse />
+          <Button asChild size="sm" className="hidden h-11 sm:inline-flex lg:h-9">
             <Link href="/diagnosis">
               <ScanLine /> {t.nav.scan}
             </Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label={t.nav.menu}>
+              <Button variant="ghost" size="icon" className="-mr-2 lg:hidden" aria-label={t.nav.menu}>
                 <Menu className="size-6" />
               </Button>
             </SheetTrigger>

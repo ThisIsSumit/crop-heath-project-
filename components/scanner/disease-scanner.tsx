@@ -95,10 +95,10 @@ export function DiseaseScanner({ defaultCrop, className }: { defaultCrop?: strin
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className={cn("grid overflow-hidden rounded-3xl border border-line bg-white shadow-lift lg:grid-cols-[1fr_1.15fr]", className)}
+      className={cn("grid grid-cols-1 overflow-hidden rounded-3xl border border-line bg-white shadow-lift lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]", className)}
     >
       {/* Left: crop and plant part */}
-      <div className="flex flex-col gap-6 border-b border-line p-5 sm:p-8 lg:border-r lg:border-b-0">
+      <div className="flex flex-col gap-6 border-b border-line p-4 sm:p-6 lg:border-r lg:border-b-0 lg:p-8">
         <div>
           <div className="mb-3 flex items-center gap-3">
             {step(1, t.scanner.stepCrop, Boolean(cropSlug))}
@@ -180,7 +180,7 @@ export function DiseaseScanner({ defaultCrop, className }: { defaultCrop?: strin
       </div>
 
       {/* Right: photo and submit */}
-      <div className="flex flex-col gap-5 bg-[#fcfcf8] p-5 sm:p-8">
+      <div className="flex min-w-0 flex-col gap-5 bg-[#fcfcf8] p-4 sm:p-6 lg:p-8">
         <div className="flex items-center gap-3">
           {step(3, t.scanner.stepPhoto, Boolean(watch("photo")))}
           <span id={ids.photo} className="text-base font-semibold text-ink">

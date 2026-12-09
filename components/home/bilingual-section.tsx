@@ -24,11 +24,11 @@ export function BilingualSection() {
     : null;
 
   return (
-    <section className="bg-leaf-soft/60 py-16 sm:py-24" aria-labelledby="bilingual">
+    <section className="bg-leaf-soft/60 py-12 sm:py-20 lg:py-24" aria-labelledby="bilingual">
       <div className="container-page grid items-center gap-12 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
           <p className="mb-2 text-sm font-semibold tracking-wide text-leaf uppercase">{t.home.bilingualEyebrow}</p>
-          <h2 id="bilingual" className="text-3xl font-bold text-ink sm:text-4xl">{t.home.bilingualTitle}</h2>
+          <h2 id="bilingual" className="text-heading font-bold text-ink">{t.home.bilingualTitle}</h2>
           <p className="mt-4 text-lg text-muted">{t.home.bilingualBody}</p>
           <Button asChild className="mt-8">
             <Link href={`/diseases/${EXAMPLE_ID}`}>

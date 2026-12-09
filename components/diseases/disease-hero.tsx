@@ -17,12 +17,12 @@ export function DiseaseIdentity({ disease, headingLevel = "h1" }: { disease: Dis
         <CategoryBadge category={disease.category} />
         <Link
           href={`/crops/${disease.crop.slug}`}
-          className="rounded-full bg-forest-soft px-2.5 py-0.5 text-xs font-semibold text-forest hover:bg-leaf-soft"
+          className="inline-flex min-h-9 items-center rounded-full bg-forest-soft px-3 text-xs font-semibold text-forest transition-colors hover:bg-leaf-soft focus-visible:ring-4 focus-visible:ring-leaf/30 focus-visible:outline-none lg:min-h-7"
         >
           {t.diseaseDetail.crop}: {l(disease.crop.name, disease.crop.hindiName)}
         </Link>
       </div>
-      <Heading className="mt-4 text-3xl font-bold text-ink sm:text-4xl">{l(disease.name, disease.hindiName)}</Heading>
+      <Heading className="mt-4 text-heading font-bold text-ink">{l(disease.name, disease.hindiName)}</Heading>
       <p className="mt-2 text-xl font-semibold text-forest/80">{l(disease.hindiName, disease.name)}</p>
       <p className="mt-2 text-base text-muted">
         <span className="font-mono text-sm">{disease.scientificName}</span>

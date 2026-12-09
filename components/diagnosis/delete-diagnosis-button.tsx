@@ -47,11 +47,11 @@ export function DeleteDiagnosisButton({
       <AlertDialog>
         <AlertDialogTrigger asChild>
           {compact ? (
-            <Button variant="ghost" size="icon" className="size-9 text-muted hover:text-destructive" aria-label={t.diagnosis.delete} disabled={busy}>
+            <Button variant="ghost" size="icon" className="size-11 text-muted hover:text-destructive sm:size-9" aria-label={t.diagnosis.delete} disabled={busy}>
               <Trash2 />
             </Button>
           ) : (
-            <Button variant="outline" disabled={busy}>
+            <Button variant="outline" disabled={busy} className="w-full sm:w-auto">
               <Trash2 /> {busy ? t.diagnosis.deleting : t.diagnosis.delete}
             </Button>
           )}

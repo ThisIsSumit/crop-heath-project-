@@ -40,12 +40,12 @@ export function DiseaseDetailView({ id }: { id: string }) {
   return (
     <article className="container-page py-8 sm:py-12">
       <div className="flex items-center justify-between gap-4">
-        <Button asChild variant="ghost" size="sm" className="-ml-3">
+        <Button asChild variant="ghost" size="sm" className="-ml-3 h-11 lg:h-9">
           <Link href="/diseases">
             <ArrowLeft /> {t.diseaseDetail.back}
           </Link>
         </Button>
-        <LanguageToggle layoutId="lang-pill-disease" />
+        <LanguageToggle layoutId="lang-pill-disease" className="hidden md:inline-flex" />
       </div>
 
       {!disease ? (
@@ -73,7 +73,7 @@ export function DiseaseDetailView({ id }: { id: string }) {
               <h2 id="related-title" className="text-2xl font-bold text-ink">
                 {t.diseaseDetail.related} · {l(disease.crop.name, disease.crop.hindiName)}
               </h2>
-              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                 {disease.related.map((d) => (
                   <DiseaseCard key={d.id} disease={d} compact />
                 ))}

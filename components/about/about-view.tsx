@@ -1,7 +1,8 @@
 "use client";
 
-import { ExternalLink, FlaskConical, Languages, Mountain, Target } from "lucide-react";
+import { ChevronDown, ExternalLink, FlaskConical, Languages, Mountain, Target } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
 import { Reveal } from "@/components/shared/reveal";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/lib/api/client";
@@ -11,6 +12,8 @@ import { useLanguage } from "@/lib/i18n/provider";
 import type { CropSummary, DiseaseSummary } from "@/lib/types";
 
 const SECTION_ICONS = [Target, Mountain, Languages, FlaskConical];
+/** The full list runs to 60+ rows; show a short list first so the page stays scannable on phones. */
+const CREDITS_PREVIEW = 8;
 
 type CreditRow = { key: string; label: string; credit: string; sourceUrl: string | null };
 
@@ -18,6 +21,7 @@ export function AboutView() {
   const { t, l } = useLanguage();
   const crops = useApi<{ crops: CropSummary[] }>("/api/crops");
   const diseases = useApi<{ diseases: DiseaseSummary[] }>("/api/diseases");
+  const [showAllCredits, setShowAllCredits] = useState(false);
 
   const credits: CreditRow[] | null =
     crops.data && diseases.data
@@ -37,7 +41,7 @@ export function AboutView() {
       <section className="container-page grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-[1.1fr_1fr]">
         <Reveal>
           <p className="mb-2 text-sm font-semibold tracking-wide text-leaf uppercase">{t.about.eyebrow}</p>
-          <h1 className="max-w-[680px] text-4xl font-bold text-ink sm:text-5xl">{t.about.title}</h1>
+          <h1 className="max-w-[680px] text-title font-bold text-ink">{t.about.title}</h1>
           <p className="mt-5 max-w-[680px] text-lg text-muted">{t.about.intro}</p>
         </Reveal>
         <Reveal delay={0.1}>
@@ -66,7 +70,7 @@ export function AboutView() {
       </section>
 
       <section className="container-page mt-16" aria-labelledby="sources">
-        <h2 id="sources" className="text-3xl font-bold text-ink">{t.about.sourcesTitle}</h2>
+        <h2 id="sources" className="text-heading font-bold text-ink">{t.about.sourcesTitle}</h2>
         <p className="mt-2 max-w-2xl text-muted">{t.about.sourcesBody}</p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {INFORMATION_SOURCES.map((s) => (
@@ -94,16 +98,16 @@ export function AboutView() {
       </section>
 
       <section id="credits" className="container-page mt-16 scroll-mt-24" aria-labelledby="credits-title">
-        <h2 id="credits-title" className="text-3xl font-bold text-ink">{t.about.creditsTitle}</h2>
+        <h2 id="credits-title" className="text-heading font-bold text-ink">{t.about.creditsTitle}</h2>
         <p className="mt-2 max-w-2xl text-muted">{t.about.creditsBody}</p>
         <div className="mt-6 overflow-hidden rounded-3xl border border-line bg-white">
           {credits ? (
-            <ul className="divide-y divide-line">
-              {credits.map((c) => (
-                <li key={c.key} className="flex flex-col gap-1 px-5 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <ul id="credits-list" className="divide-y divide-line">
+              {(showAllCredits ? credits : credits.slice(0, CREDITS_PREVIEW)).map((c) => (
+                <li key={c.key} className="flex flex-col gap-0.5 px-4 py-2 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5 sm:py-3">
                   <span className="font-semibold text-ink">{c.label}</span>
                   {c.sourceUrl ? (
-                    <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-muted underline-offset-2 hover:text-forest hover:underline sm:text-right" title={t.common.newTab}>
+                    <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-block py-2 text-muted underline-offset-2 hover:text-forest hover:underline sm:py-0 sm:text-right" title={t.common.newTab}>
                       {c.credit}
                     </a>
                   ) : (
@@ -112,7 +116,20 @@ export function AboutView() {
                 </li>
               ))}
             </ul>
-          ) : (
+          ) : null}
+          {credits && credits.length > CREDITS_PREVIEW && (
+            <button
+              type="button"
+              aria-expanded={showAllCredits}
+              aria-controls="credits-list"
+              onClick={() => setShowAllCredits((v) => !v)}
+              className="flex min-h-12 w-full items-center justify-center gap-2 border-t border-line px-4 text-sm font-semibold text-forest transition-colors hover:bg-leaf-soft/50 focus-visible:ring-4 focus-visible:ring-leaf/30 focus-visible:outline-none focus-visible:ring-inset"
+            >
+              {showAllCredits ? t.about.creditsShowLess : t.about.creditsShowAll(credits.length)}
+              <ChevronDown className={`size-4 transition-transform duration-300 ${showAllCredits ? "rotate-180" : ""}`} aria-hidden />
+            </button>
+          )}
+          {!credits && (
             <div className="space-y-3 p-5">
               {Array.from({ length: 6 }, (_, i) => (
                 <Skeleton key={i} className="h-5" />

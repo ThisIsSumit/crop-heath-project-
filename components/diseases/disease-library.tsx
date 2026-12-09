@@ -72,7 +72,7 @@ export function DiseaseLibrary() {
         {status === "error" && !diseases ? (
           <ErrorState error={error} onRetry={reload} />
         ) : !diseases ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {Array.from({ length: 6 }, (_, i) => (
               <DiseaseCardSkeleton key={i} />
             ))}
@@ -89,7 +89,7 @@ export function DiseaseLibrary() {
             }
           />
         ) : (
-          <div className={`grid gap-5 transition-opacity sm:grid-cols-2 lg:grid-cols-3 ${status === "loading" ? "opacity-60" : ""}`}>
+          <div className={`grid gap-3 transition-opacity sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 ${status === "loading" ? "opacity-60" : ""}`}>
             {diseases.map((disease) => (
               <DiseaseCard key={disease.id} disease={disease} />
             ))}

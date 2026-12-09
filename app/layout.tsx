@@ -48,8 +48,14 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const lang = isLang(cookieLang) ? cookieLang : DEFAULT_LANG;
 
   return (
-    <html lang={lang} className={`${manrope.variable} ${devanagari.variable}`}>
-      <body className="flex min-h-dvh flex-col">
+    <html
+      lang={lang}
+      className={`${manrope.variable} ${devanagari.variable}`}
+      data-scroll-behavior="smooth"
+      // Browser extensions (grammar, translation tools) add attributes to <html> and <body> before React loads.
+      suppressHydrationWarning
+    >
+      <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
         <LanguageProvider initialLang={lang}>
           <MotionProvider>
             <SiteHeader />

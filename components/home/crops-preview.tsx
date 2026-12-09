@@ -31,7 +31,7 @@ export function CropsPreview() {
   );
 
   return (
-    <section className="container-page py-16 sm:py-24" aria-labelledby="crops-preview">
+    <section className="container-page py-12 sm:py-20 lg:py-24" aria-labelledby="crops-preview">
       <Reveal>
         <SectionHeading eyebrow={t.home.cropsEyebrow} title={t.home.cropsTitle} subtitle={t.home.cropsSubtitle} action={<div className="hidden sm:block">{viewAll}</div>} />
       </Reveal>
@@ -39,7 +39,7 @@ export function CropsPreview() {
         {status === "error" && !all ? (
           <ErrorState error={error} onRetry={reload} />
         ) : (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {featured
               ? featured.map((crop, i) => (
                   <Reveal key={crop.slug} delay={(i % 4) * 0.06} className="h-full">

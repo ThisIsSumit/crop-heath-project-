@@ -9,6 +9,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { crops } from "./data/crops";
 import type { DiseaseSeed } from "./data/disease-types";
+import { moreFruitDiseases } from "./data/diseases-more";
 import { subtropicalAndNutDiseases } from "./data/diseases-subtropical";
 import { temperateDiseases } from "./data/diseases-temperate";
 
@@ -76,7 +77,7 @@ async function seedDisease(d: DiseaseSeed, cropId: string) {
 
 async function main() {
   const cropIds = await seedCrops();
-  const diseases = [...temperateDiseases, ...subtropicalAndNutDiseases];
+  const diseases = [...temperateDiseases, ...subtropicalAndNutDiseases, ...moreFruitDiseases];
 
   const seen = new Set<string>();
   for (const d of diseases) {

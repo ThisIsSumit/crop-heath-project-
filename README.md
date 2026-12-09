@@ -4,11 +4,14 @@ A bilingual (English / हिंदी) fruit disease guide for the orchard grow
 A grower picks a crop and the affected plant part, uploads a photo, and gets a report with
 symptoms, causes, management practices and sources, all read from the database.
 
-> **Prototype notice.** No image recognition model runs yet. The scanner uses a clearly
-> labelled **demo provider** that picks a disease from the database records for the chosen crop
-> and plant part. Every result is marked "Demo result" and the confidence figure is simulated.
-> The diagnosis service is pluggable, so a real model can replace the demo without changing
-> the API or UI (see [Connecting a real model](#connecting-a-real-model)).
+> **How identification works.** With a free `GEMINI_API_KEY` from Google AI Studio, the scanner
+> sends the photo to Google's Gemini vision model on its free tier, so the whole project can run at
+> zero cost. (A paid `ANTHROPIC_API_KEY` for Claude works too.) The model only chooses among the
+> diseases recorded in the database for the selected crop, and describes what it sees in English
+> and Hindi. It gives no treatment advice: symptoms, causes and management always come from the
+> database records. Without any key, the app falls back to a clearly labelled **demo provider**
+> whose results are marked "Demo result" with a simulated confidence. AI results are suggestions,
+> not a confirmed diagnosis, and the app tells growers to confirm with a horticulture expert.
 
 ## Contents
 
@@ -20,7 +23,7 @@ symptoms, causes, management practices and sources, all read from the database.
 - [Environment variables](#environment-variables)
 - [Project structure](#project-structure)
 - [API reference](#api-reference)
-- [Connecting a real model](#connecting-a-real-model)
+- [Image identification](#image-identification)
 - [Data, sources and image credits](#data-sources-and-image-credits)
 - [Known limitations](#known-limitations)
 
@@ -37,7 +40,7 @@ Requirements: Node.js 20.9 or newer and a PostgreSQL database (Supabase, or loca
 npm install                 # also runs `prisma generate`
 cp .env.example .env        # then fill in DATABASE_URL and DIRECT_URL
 npm run db:deploy           # create the tables
-npm run db:seed             # load 23 crops and 28 diseases
+npm run db:seed             # load 34 crops and 51 diseases
 npm run dev                 # http://localhost:3000
 ```
 
@@ -97,10 +100,12 @@ npm run db:seed
 The seed ([prisma/seed.ts](prisma/seed.ts)) upserts everything, so it is safe to run again after
 editing the data. It:
 
-- loads 23 crops from [prisma/data/crops.ts](prisma/data/crops.ts),
-- loads 28 diseases with symptoms, causes, management and sources from
-  [prisma/data/diseases-temperate.ts](prisma/data/diseases-temperate.ts) and
-  [prisma/data/diseases-subtropical.ts](prisma/data/diseases-subtropical.ts),
+- loads 34 crops from [prisma/data/crops.ts](prisma/data/crops.ts), following the fruit list in the
+  HP Department of Horticulture's 2024-25 area statement,
+- loads 51 diseases with symptoms, causes, management and sources from
+  [prisma/data/diseases-temperate.ts](prisma/data/diseases-temperate.ts),
+  [prisma/data/diseases-subtropical.ts](prisma/data/diseases-subtropical.ts) and
+  [prisma/data/diseases-more.ts](prisma/data/diseases-more.ts),
 - attaches image credits from [prisma/data/image-credits.json](prisma/data/image-credits.json),
 - removes diseases that are no longer in the data files (their past diagnoses are kept, with the
   disease link cleared).
@@ -116,9 +121,10 @@ The app is a standard Next.js project with no Vite, so Bolt.new can build and ho
    your machine (see above). The build does not run migrations.
 2. Import the project into Bolt.new (upload the folder or connect the Git repository).
 3. In the deployment settings, add the environment variables `DATABASE_URL`, `DIRECT_URL` and
-   `DIAGNOSIS_PROVIDER` (value `mock`). Do not paste them into source files.
+   `GEMINI_API_KEY` (leave the key out to run in demo mode). Do not paste them into source files.
 4. Build command: `npm run build`. Bolt.new detects Next.js and serves the output itself.
-5. Deploy, then open `/api/crops` on the live site. It should return 23 crops.
+5. Deploy, then open `/api/crops` on the live site. It should return 34 crops. `GET /api/diagnose`
+   returns `{"provider":{"isDemo":false}}` when real identification is active.
 
 Notes for serverless hosts (Bolt.new deploys run on Netlify):
 
@@ -127,6 +133,9 @@ Notes for serverless hosts (Bolt.new deploys run on Netlify):
 - Photos are resized in the browser to at most 1600 px before upload, and the server accepts at
   most **5 MB** per upload to stay under the host's request body limit. Growers can pick photos
   up to 15 MB; they are shrunk before sending.
+- A vision call usually takes a few seconds but can take longer. The SDK timeout is 45 seconds;
+  make sure the host's function timeout allows that (Netlify's default synchronous limit is short,
+  so raise it in the site settings if scans time out).
 - The same build also works on Vercel or any Node host with `npm run build && npm start`.
 
 ## Environment variables
@@ -137,7 +146,11 @@ See [.env.example](.env.example). `.env` is in `.gitignore`; never commit it.
 |---|---|---|
 | `DATABASE_URL` | Yes | Runtime connection (Supabase transaction pooler, port 6543, `pgbouncer=true`) |
 | `DIRECT_URL` | Yes | Migration connection (session pooler or direct, port 5432) |
-| `DIAGNOSIS_PROVIDER` | No | Diagnosis engine id. Defaults to `mock`, the only engine in this prototype |
+| `GEMINI_API_KEY` | For free real identification | Free Google AI Studio key. Server side only; never expose it with a `NEXT_PUBLIC_` prefix |
+| `GEMINI_MODEL` | No | Gemini model. Defaults to `gemini-3.8-flash` (free tier) |
+| `ANTHROPIC_API_KEY` | No (paid alternative) | Claude API key, used when no Gemini key is set |
+| `CLAUDE_MODEL` | No | Claude model. Defaults to `claude-opus-5-5` |
+| `DIAGNOSIS_PROVIDER` | No | `auto` (default): Gemini if its key is set, else Claude if its key is set, else demo. `gemini`, `claude` or `mock` force one |
 
 ## Project structure
 
@@ -151,7 +164,7 @@ components/
 lib/
   api/                   error handling, response helpers, anonymous client key, browser fetch hooks
   db/                    Prisma queries (server only)
-  diagnosis/             provider contract, mock provider, image checks, diagnosis service
+  diagnosis/             provider contract, Gemini, Claude and demo providers, image checks, diagnosis service
   i18n/                  English and Hindi dictionaries, language provider
   validation/            Zod schemas shared by client and server
   image/                 in-browser photo checks and resizing
@@ -182,7 +195,8 @@ All responses are JSON. Errors look like `{ "error": { "code": "NOT_FOUND", "mes
 | `GET /api/crops/[slug]` | One crop with its diseases | 200, 404 |
 | `GET /api/diseases?q=&crop=&category=&ids=&limit=` | Diseases plus counts per category. `category`: `FUNGAL`, `BACTERIAL`, `VIRAL`, `PEST`, `OTHER` | 200, 400 |
 | `GET /api/diseases/[id]` | Full record: symptoms, causes, management, sources, related | 200, 404 |
-| `POST /api/diagnose` | `multipart/form-data` with `image`, `cropSlug`, `affectedPart` (`LEAF`, `FRUIT`, `STEM`, `BRANCH`, `ROOT`, `OTHER`). Returns `{ diagnosis: { id } }` | 201, 400, 404, 413, 415 |
+| `GET /api/diagnose` | Which mode is active: `{ provider: { isDemo } }` | 200 |
+| `POST /api/diagnose` | `multipart/form-data` with `image`, `cropSlug`, `affectedPart` (`LEAF`, `FRUIT`, `STEM`, `BRANCH`, `ROOT`, `OTHER`). Returns `{ diagnosis: { id } }` | 201, 400, 404, 413, 415, 503 |
 | `GET /api/diagnoses` | This browser's recent diagnoses | 200 |
 | `GET /api/diagnoses/[id]` | One diagnosis report | 200, 404 |
 | `DELETE /api/diagnoses/[id]` | Delete one of this browser's diagnoses | 204, 403, 404 |
@@ -191,31 +205,50 @@ All responses are JSON. Errors look like `{ "error": { "code": "NOT_FOUND", "mes
 A database that cannot be reached returns `503 DB_UNAVAILABLE`. Uploads are checked by file
 type, size and the file's actual bytes (JPG, PNG and WEBP only).
 
-## Connecting a real model
+## Image identification
 
 The diagnosis engine sits behind one interface, `DiagnosisProvider` in
-[lib/diagnosis/types.ts](lib/diagnosis/types.ts):
+[lib/diagnosis/types.ts](lib/diagnosis/types.ts). Three providers are registered in
+[lib/diagnosis/providers.ts](lib/diagnosis/providers.ts). The prompt, answer schema and result
+checks are shared in [lib/diagnosis/vision-common.ts](lib/diagnosis/vision-common.ts).
 
-```ts
-interface DiagnosisProvider {
-  id: string;
-  isDemo: boolean;                     // false for a real model
-  analyze(input: DiagnosisInput): Promise<DiagnosisOutput>;
-}
-```
+- **`gemini`** ([lib/diagnosis/gemini-provider.ts](lib/diagnosis/gemini-provider.ts)), the free
+  option. It sends the photo, the crop, the plant part and the documented symptoms of that crop's
+  diseases to Gemini and asks for a JSON answer that is validated before use. Requests are sent with
+  `store: false`, and it retries at most once so a grower hears quickly when the daily quota is used up.
+- **`claude`** ([lib/diagnosis/claude-provider.ts](lib/diagnosis/claude-provider.ts)) sends the photo,
+  the crop, the plant part and the documented symptoms of that crop's diseases to Claude, and asks
+  for a structured answer. Every disease id it returns is checked against the database; an unknown
+  id is treated as "no confident match". Server-side fallback (`fallbacks: "default"`) is enabled,
+  so if a safety classifier declines a request it is retried on Anthropic's recommended fallback
+  model. A refusal or API failure returns `503 DIAGNOSIS_UNAVAILABLE` and saves nothing.
+- **`mock`** ([lib/diagnosis/mock-provider.ts](lib/diagnosis/mock-provider.ts)) is the demo, used when
+  no key is configured.
 
-`analyze` receives the image bytes, the crop, the plant part and the candidate diseases seeded for
-that crop. It returns a primary match (a disease id and a confidence from 0 to 1) and alternatives.
+Each saved diagnosis has one of these outcomes, and the report page shows a matching screen:
 
-1. Create `lib/diagnosis/<name>-provider.ts` that calls your model or vision API and maps its
-   labels to the disease ids in the database.
-2. Register it in [lib/diagnosis/providers.ts](lib/diagnosis/providers.ts).
-3. Set `DIAGNOSIS_PROVIDER=<name>`.
+| Outcome | Meaning |
+|---|---|
+| `MATCH` | One recorded disease fits; the report shows its full database record and the model's confidence |
+| `NO_MATCH` | Damage is visible but no recorded disease fits confidently; possibilities to compare are listed |
+| `HEALTHY` | No disease signs in the photo |
+| `UNCLEAR_PHOTO` | Wrong crop or part, or too blurred, dark or distant to judge |
+| `NO_RECORDS` | The crop has no disease records yet, so nothing is suggested |
 
-With `isDemo: false`, the demo badges, banner and "simulated" wording are replaced by plain
-model labels (`diagnosis.model` in the dictionaries). Do this only once the model has
-been validated on photos from Himachal orchards. Each saved diagnosis records which provider
-produced it.
+### Getting a free Gemini key (zero cost)
+
+1. Sign in at [aistudio.google.com](https://aistudio.google.com) with a Google account.
+2. Choose **Get API key** and create a key. No billing account is needed for the free tier.
+3. Put it in `.env` as `GEMINI_API_KEY="..."` (and in your host's environment settings), then
+   restart the app. `GET /api/diagnose` should now return `{"provider":{"isDemo":false}}`.
+
+Things to know about the free tier: it has daily request limits (when they run out, scans show a
+"try again later" message), and Google states that free-tier content may be used to improve its
+products. Check the current terms on Google's pricing page before going public, and tell growers
+in your own words that photos are processed by Google.
+
+For Claude instead (paid): set `ANTHROPIC_API_KEY` from the Claude Console (or run `ant auth login`
+for local use). Each saved diagnosis records which provider produced it.
 
 ## Data, sources and image credits
 
@@ -233,10 +266,14 @@ produced it.
 
 ## Known limitations
 
-- Scan results are simulated (see the notice at the top).
-- 9 of the 23 crops (kiwi, litchi, orange, galgal, amla, almond, persimmon, loquat, pecan) have no
-  disease records yet. The app says so instead of showing a result.
-- 6 diseases have no photo of their own and show the crop photo, labelled "No disease photo yet".
+- Without `GEMINI_API_KEY` (or `ANTHROPIC_API_KEY`), scan results are simulated demo results. With a key, results are AI
+  suggestions that can be wrong; the model has not been validated on photos from Himachal orchards.
+- The model can only suggest diseases that are in the database. A disease missing from the records
+  shows up as "no confident match" at best.
+- 2 of the 34 crops (karonda, persimmon) have no disease records, because no crop-specific source
+  was found. The app says so instead of showing a result. "Deon" from the official list is left out
+  because its identity could not be confirmed.
+- 18 diseases have no photo of their own and show the crop photo, labelled "No disease photo yet".
 - There are no accounts. History is tied to one browser through an anonymous cookie, so clearing
   cookies hides past scans from that browser.
 - Uploaded photos are stored in Postgres. For heavy use, move them to Supabase Storage.

@@ -4,7 +4,7 @@ import { findCropIdBySlug } from "@/lib/db/crops";
 import { createDiagnosis } from "@/lib/db/diagnoses";
 import { listDiagnosisCandidates } from "@/lib/db/diseases";
 import type { PlantPart } from "@/lib/types";
-import { DiagnosisServiceError } from "./claude-provider";
+import { DiagnosisServiceError } from "./vision-common";
 import { readValidatedImage } from "./image";
 import { getDiagnosisProvider } from "./providers";
 

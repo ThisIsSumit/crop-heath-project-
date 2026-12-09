@@ -10,7 +10,10 @@ export type CropSeed = {
 };
 
 /**
- * Fruit crops cultivated in Himachal Pradesh.
+ * Fruit crops cultivated in Himachal Pradesh, following the crop list in the
+ * HP Department of Horticulture's 2024-25 district-wise area statement
+ * (https://eudyan.hp.gov.in/cms/media/pmjloiqp/area-2024-25.pdf).
+ * "Deon" from that list is left out because its identity could not be confirmed.
  * Images live in /public/images/crops/<slug>.jpg; credits come from image-credits.json.
  */
 export const crops: CropSeed[] = [
@@ -121,19 +124,23 @@ export const crops: CropSeed[] = [
   },
   {
     slug: "citrus",
-    name: "Citrus",
-    hindiName: "नींबू वर्गीय फल",
+    name: "Lime and lemon",
+    hindiName: "नींबू और कागज़ी नींबू",
     category: "SUBTROPICAL",
-    description: "The citrus group, including lemons, limes and mandarins, grown in the low and mid hills.",
-    hindiDescription: "नींबू, कागज़ी नींबू और किन्नू जैसे फलों का वर्ग, जो निचली और मध्य पहाड़ियों में उगाया जाता है।",
+    description:
+      "Acid citrus fruits, including lemons and limes, grown in the low and mid hills. Diseases recorded here are common to most citrus.",
+    hindiDescription:
+      "नींबू और कागज़ी नींबू जैसे खट्टे नींबू वर्गीय फल, जो निचली और मध्य पहाड़ियों में उगाए जाते हैं। यहाँ दर्ज रोग अधिकांश नींबू वर्गीय फलों में पाए जाते हैं।",
   },
   {
     slug: "orange",
-    name: "Orange",
-    hindiName: "संतरा",
+    name: "Orange, kinnow and malta",
+    hindiName: "संतरा, किन्नू और माल्टा",
     category: "SUBTROPICAL",
-    description: "Mandarin and sweet orange types are grown in the low hills and warmer valleys.",
-    hindiDescription: "संतरे और मौसमी की किस्में निचली पहाड़ियों और गर्म घाटियों में उगाई जाती हैं।",
+    description:
+      "Mandarins such as kinnow, and sweet oranges such as malta and mosambi, grown in the low hills and warmer valleys.",
+    hindiDescription:
+      "किन्नू जैसे संतरे और माल्टा व मौसमी जैसी मीठी नारंगियाँ, जो निचली पहाड़ियों और गर्म घाटियों में उगाई जाती हैं।",
   },
   {
     slug: "galgal",
@@ -150,6 +157,97 @@ export const crops: CropSeed[] = [
     category: "SUBTROPICAL",
     description: "Indian gooseberry, a hardy tree of the low hills valued for processing into murabba, candy and juice.",
     hindiDescription: "भारतीय आंवला, निचली पहाड़ियों का मज़बूत पेड़, जिसके फल से मुरब्बा, कैंडी और जूस बनाया जाता है।",
+  },
+
+  {
+    slug: "grapefruit",
+    name: "Grapefruit",
+    hindiName: "चकोतरा (ग्रेपफ्रूट)",
+    category: "SUBTROPICAL",
+    description:
+      "A large citrus fruit grown on a small scale in the low hills alongside other citrus.",
+    hindiDescription:
+      "बड़े आकार का नींबू वर्गीय फल, जो निचली पहाड़ियों में दूसरे नींबू वर्गीय फलों के साथ छोटे स्तर पर उगाया जाता है।",
+  },
+  {
+    slug: "papaya",
+    name: "Papaya",
+    hindiName: "पपीता",
+    category: "SUBTROPICAL",
+    description:
+      "A fast growing, frost sensitive fruit plant of the warm low hills that starts fruiting within a year of planting.",
+    hindiDescription:
+      "गर्म निचली पहाड़ियों का तेज़ी से बढ़ने वाला पौधा, जो पाले से प्रभावित होता है और लगाने के एक साल के भीतर फल देने लगता है।",
+  },
+  {
+    slug: "banana",
+    name: "Banana",
+    hindiName: "केला",
+    category: "SUBTROPICAL",
+    description:
+      "Grown in frost free, irrigated pockets of the low hills, often around homesteads.",
+    hindiDescription:
+      "निचली पहाड़ियों के पाला रहित और सिंचित इलाकों में, अक्सर घरों के आसपास उगाया जाता है।",
+  },
+  {
+    slug: "jackfruit",
+    name: "Jackfruit",
+    hindiName: "कटहल",
+    category: "SUBTROPICAL",
+    description:
+      "A large evergreen tree of the warm low hills whose young fruit is cooked as a vegetable and ripe fruit eaten fresh.",
+    hindiDescription:
+      "गर्म निचली पहाड़ियों का बड़ा सदाबहार पेड़, जिसके कच्चे फल की सब्ज़ी बनती है और पका फल ताज़ा खाया जाता है।",
+  },
+  {
+    slug: "ber",
+    name: "Ber",
+    hindiName: "बेर",
+    category: "SUBTROPICAL",
+    description:
+      "Indian jujube, a hardy, drought tolerant fruit tree suited to dry areas of the low hills.",
+    hindiDescription:
+      "भारतीय बेर, एक मज़बूत और सूखा सहने वाला फल वृक्ष, जो निचली पहाड़ियों के शुष्क इलाकों के लिए उपयुक्त है।",
+  },
+  {
+    slug: "sapota",
+    name: "Sapota",
+    hindiName: "चीकू",
+    category: "SUBTROPICAL",
+    description:
+      "Sapodilla, an evergreen tree of the warm low hills with sweet, brown fleshed fruit.",
+    hindiDescription:
+      "चीकू, गर्म निचली पहाड़ियों का सदाबहार पेड़, जिसके फल मीठे और भूरे गूदे वाले होते हैं।",
+  },
+  {
+    slug: "bael",
+    name: "Bael",
+    hindiName: "बेल",
+    category: "SUBTROPICAL",
+    description:
+      "A hardy, deciduous tree of the low hills whose hard shelled fruit is used for sherbet, murabba and traditional medicine.",
+    hindiDescription:
+      "निचली पहाड़ियों का मज़बूत पतझड़ी पेड़, जिसके सख़्त छिलके वाले फल से शरबत, मुरब्बा और पारंपरिक औषधियाँ बनती हैं।",
+  },
+  {
+    slug: "jamun",
+    name: "Jamun",
+    hindiName: "जामुन",
+    category: "SUBTROPICAL",
+    description:
+      "A tall evergreen tree of the low hills that bears purple black fruit at the start of the monsoon.",
+    hindiDescription:
+      "निचली पहाड़ियों का ऊँचा सदाबहार पेड़, जिसमें बरसात की शुरुआत में बैंगनी काले फल लगते हैं।",
+  },
+  {
+    slug: "karonda",
+    name: "Karonda",
+    hindiName: "करौंदा",
+    category: "SUBTROPICAL",
+    description:
+      "A thorny, hardy shrub of the low hills grown as a hedge, with sour fruit used for pickles and preserves.",
+    hindiDescription:
+      "निचली पहाड़ियों की काँटेदार और मज़बूत झाड़ी, जिसे बाड़ के रूप में लगाया जाता है और जिसके खट्टे फल अचार व मुरब्बे में काम आते हैं।",
   },
 
   // ── Other fruits and nuts ──────────────────────────────────────
@@ -208,5 +306,25 @@ export const crops: CropSeed[] = [
     category: "NUTS_AND_OTHERS",
     description: "A large nut tree related to walnut, grown on a small scale in the low and mid hills.",
     hindiDescription: "अखरोट से संबंधित बड़ा मेवा वृक्ष, जो निचली और मध्य पहाड़ियों में छोटे स्तर पर उगाया जाता है।",
+  },
+  {
+    slug: "hazelnut",
+    name: "Hazelnut",
+    hindiName: "हेज़लनट",
+    category: "NUTS_AND_OTHERS",
+    description:
+      "A small, bushy nut tree of the temperate hills, grown on a limited scale.",
+    hindiDescription:
+      "शीतोष्ण पहाड़ियों का छोटा, झाड़ीनुमा मेवा वृक्ष, जो सीमित स्तर पर उगाया जाता है।",
+  },
+  {
+    slug: "fig",
+    name: "Fig",
+    hindiName: "अंजीर",
+    category: "NUTS_AND_OTHERS",
+    description:
+      "A deciduous fruit tree of the low and mid hills, eaten fresh or dried.",
+    hindiDescription:
+      "निचली और मध्य पहाड़ियों का पतझड़ी फल वृक्ष, जिसके फल ताज़ा या सुखाकर खाए जाते हैं।",
   },
 ];

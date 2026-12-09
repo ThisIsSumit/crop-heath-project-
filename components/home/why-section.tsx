@@ -11,7 +11,7 @@ const ICONS = [Mountain, Languages, BookMarked, ShieldCheck];
 export function WhySection() {
   const { t } = useLanguage();
   return (
-    <section className="container-page py-16 sm:py-24" aria-labelledby="why">
+    <section className="container-page py-12 sm:py-20 lg:py-24" aria-labelledby="why">
       <div className="grid items-center gap-12 lg:grid-cols-2">
         <Reveal className="relative order-last lg:order-first">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-lift">

@@ -39,7 +39,7 @@ export function CropDetailView({ slug }: { slug: string }) {
   const crop = data?.crop;
   return (
     <div className="container-page py-8 sm:py-12">
-      <Button asChild variant="ghost" size="sm" className="-ml-3">
+      <Button asChild variant="ghost" size="sm" className="-ml-3 h-11 lg:h-9">
         <Link href="/crops">
           <ArrowLeft /> {t.cropDetail.back}
         </Link>
@@ -67,7 +67,7 @@ export function CropDetailView({ slug }: { slug: string }) {
           </figure>
           <div>
             <Badge>{t.cropCategory[crop.category]}</Badge>
-            <h1 className="mt-4 text-4xl font-bold text-ink sm:text-5xl">{l(crop.name, crop.hindiName)}</h1>
+            <h1 className="mt-4 text-title font-bold text-ink">{l(crop.name, crop.hindiName)}</h1>
             <p className="mt-2 text-2xl font-semibold text-forest/80">{l(crop.hindiName, crop.name)}</p>
             <p className="mt-5 text-lg text-muted">{l(crop.description, crop.hindiDescription)}</p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -87,13 +87,13 @@ export function CropDetailView({ slug }: { slug: string }) {
       )}
 
       <section className="mt-14" aria-labelledby="crop-diseases">
-        <h2 id="crop-diseases" className="text-2xl font-bold text-ink sm:text-3xl">
+        <h2 id="crop-diseases" className="text-subheading font-bold text-ink">
           {t.cropDetail.diseasesTitle}
           {crop && <span className="ml-2 text-lg font-semibold text-muted">({crop.diseaseCount})</span>}
         </h2>
         <div className="mt-6">
           {!crop ? (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {Array.from({ length: 3 }, (_, i) => (
                 <DiseaseCardSkeleton key={i} />
               ))}
@@ -110,7 +110,7 @@ export function CropDetailView({ slug }: { slug: string }) {
               }
             />
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {crop.diseaseList.map((d) => (
                 <DiseaseCard key={d.id} disease={d} />
               ))}

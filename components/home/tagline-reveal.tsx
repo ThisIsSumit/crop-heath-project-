@@ -12,9 +12,9 @@ export function TaglineReveal() {
   const words = t.home.taglineWords.split(" ");
 
   return (
-    <section className="bg-forest-deep py-24 sm:py-32" aria-label={t.home.taglineWords}>
+    <section className="bg-forest-deep py-16 sm:py-24 lg:py-32" aria-label={t.home.taglineWords}>
       <div className="container-page">
-        <p ref={ref} lang={lang} aria-hidden className="max-w-4xl text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
+        <p ref={ref} lang={lang} aria-hidden className="max-w-4xl text-display font-bold text-white">
           {words.map((word, i) => (
             <Word key={`${word}-${i}`} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
               {word}

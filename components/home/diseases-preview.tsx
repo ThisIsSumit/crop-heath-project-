@@ -20,7 +20,7 @@ export function DiseasesPreview() {
   );
 
   return (
-    <section className="bg-white py-16 sm:py-24" aria-labelledby="diseases-preview">
+    <section className="bg-white py-12 sm:py-20 lg:py-24" aria-labelledby="diseases-preview">
       <div className="container-page">
         <Reveal>
           <SectionHeading
@@ -40,7 +40,7 @@ export function DiseasesPreview() {
           {status === "error" && !data ? (
             <ErrorState error={error} onRetry={reload} />
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {data
                 ? data.diseases.map((d, i) => (
                     <Reveal key={d.id} delay={(i % 3) * 0.06} className="h-full">

@@ -69,6 +69,81 @@ export const SRC = {
     "https://ipm.ucanr.edu/agriculture/walnut/walnut-blight/",
     "UC Statewide IPM Program, University of California",
   ),
+  tnauPapaya: s(
+    "Crop protection: diseases of papaya",
+    "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_fruits_papaya.html",
+    "TNAU Agritech Portal, Tamil Nadu Agricultural University",
+  ),
+  tnauBanana: s(
+    "Crop protection: diseases of banana",
+    "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_fruits_banana.html",
+    "TNAU Agritech Portal, Tamil Nadu Agricultural University",
+  ),
+  tnauSapota: s(
+    "Crop protection: diseases of sapota",
+    "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_fruits_sapota.html",
+    "TNAU Agritech Portal, Tamil Nadu Agricultural University",
+  ),
+  tnauJackfruit: s(
+    "Crop protection: diseases of jackfruit",
+    "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_fruits_jackfruit.html",
+    "TNAU Agritech Portal, Tamil Nadu Agricultural University",
+  ),
+  tnauBer: s(
+    "Crop protection: diseases of ber",
+    "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_fruits_ber.html",
+    "TNAU Agritech Portal, Tamil Nadu Agricultural University",
+  ),
+  tnauFig: s(
+    "Crop protection: diseases of fig",
+    "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_fruits_fig.html",
+    "TNAU Agritech Portal, Tamil Nadu Agricultural University",
+  ),
+  qldLycheeErinoseMite: s(
+    "Lychee erinose mite",
+    "https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/biosecurity/plants/insects/horticultural/lychee-erinose-mite",
+    "Business Queensland, Queensland Government",
+  ),
+  vikaspediaLoquat: s(
+    "Loquat diseases (IPM strategies for loquat)",
+    "https://en.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-fruit-crops/ipm-strategies-for-loquat/loquat-diseases",
+    "Vikaspedia, Government of India",
+  ),
+  vikaspediaAmla: s(
+    "Amla diseases (IPM for fruit crops)",
+    "https://en.vikaspedia.in/viewcontent/agriculture/crop-production/integrated-pest-managment/ipm-for-fruit-crops/amla/amla-diseases",
+    "Vikaspedia, Government of India",
+  ),
+  icarAonlaRust: s(
+    "Aonla rust, its causes, epidemiology and management: a review",
+    "https://epubs.icar.org.in/index.php/IJAH/article/view/180399",
+    "Indian Journal of Horticulture, ICAR",
+  ),
+  baelAlternariaBlight: s(
+    "Assessment of slow blighting and development of Alternaria blight in different genotypes of bael",
+    "https://link.springer.com/article/10.1007/s44372-025-00442-7",
+    "Discover Plants (Springer Nature), 2025",
+  ),
+  jamunLeafBlight: s(
+    "Leaf blight of Syzygium cumini and its management in vitro",
+    "https://link.springer.com/article/10.1071/DN07049",
+    "Australasian Plant Disease Notes (Springer Nature)",
+  ),
+  ucipmCitrusGummosis: s(
+    "Phytophthora gummosis: pest management guidelines for citrus",
+    "https://ipm.ucanr.edu/agriculture/citrus/phytophthora-gummosis/",
+    "UC Statewide IPM Program, University of California",
+  ),
+  ucipmCitrusTristeza: s(
+    "Tristeza disease complex: pest management guidelines for citrus",
+    "https://ipm.ucanr.edu/agriculture/citrus/tristeza-disease-complex/",
+    "UC Statewide IPM Program, University of California",
+  ),
+  ucipmCitrusLeafminer: s(
+    "Citrus leafminer: pest management guidelines for citrus",
+    "https://ipm.ucanr.edu/agriculture/citrus/citrus-leafminer/",
+    "UC Statewide IPM Program, University of California",
+  ),
   eppo: (code: string, name: string) =>
     s(`${name} (${code}): pest datasheet`, `https://gd.eppo.int/taxon/${code}`, "EPPO Global Database"),
   wiki: (page: string, title: string) => s(title, `https://en.wikipedia.org/wiki/${page}`, "Wikipedia"),

@@ -43,7 +43,7 @@ export function CropLibrary() {
         {status === "error" && !crops ? (
           <ErrorState error={error} onRetry={reload} />
         ) : !crops ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
             {Array.from({ length: 8 }, (_, i) => (
               <CropCardSkeleton key={i} />
             ))}
@@ -60,7 +60,7 @@ export function CropLibrary() {
             }
           />
         ) : (
-          <div className={`grid gap-5 transition-opacity sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${status === "loading" ? "opacity-60" : ""}`}>
+          <div className={`grid grid-cols-2 gap-3 transition-opacity sm:gap-5 lg:grid-cols-3 xl:grid-cols-4 ${status === "loading" ? "opacity-60" : ""}`}>
             {crops.map((crop, i) => (
               <CropCard key={crop.slug} crop={crop} priority={i < 4} />
             ))}
